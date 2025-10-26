@@ -1,11 +1,17 @@
 # 𓅃 AI Lecture Summarizer Pro
 
 > 🚀 Transform your **lecture audio/video/YouTube** content into intelligent, exportable summaries using advanced AI.
-
 - [AI Lecture Summarizer Banner](https://github.com/Issac-Moses/Notes-Summarizer)
 - ![Screenshot](screenshots/5.jpg)
 ---
+## 🖥️ Demo Screenshot
 
+![Screenshot](screenshots/6.jpg)
+![Screenshot](screenshots/2.jpg)
+![Screenshot](screenshots/3.jpg)
+![Screenshot](screenshots/4.jpg)
+
+---
 ## 📌 Project Overview
 
 **AI Lecture Summarizer Pro** is a modern Streamlit-based application that:
@@ -31,14 +37,7 @@
 
 ---
 
-## 🖥️ Demo Screenshot
 
-![Screenshot](screenshots/6.jpg)
-![Screenshot](screenshots/2.jpg)
-![Screenshot](screenshots/3.jpg)
-![Screenshot](screenshots/4.jpg)
-
----
 
 ## 🧰 Tech Stack
 
