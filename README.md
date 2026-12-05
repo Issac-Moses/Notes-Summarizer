@@ -1,107 +1,111 @@
-# 𓅃 AI Lecture Summarizer Pro
+# 🎓 AI Lecture Summarizer Pro
 
-> 🚀 Transform your **lecture audio/video/YouTube** content into intelligent, exportable summaries using advanced AI.
-- [AI Lecture Summarizer Banner](https://github.com/Issac-Moses/Notes-Summarizer)
-- ![Screenshot](screenshots/5.jpg)
----
-## 🖥️ Demo Screenshot
+Turn a lecture recording — audio file, microphone, or YouTube link — into a
+structured, exportable summary.
 
-![Screenshot](screenshots/6.jpg)
-![Screenshot](screenshots/2.jpg)
-![Screenshot](screenshots/3.jpg)
-![Screenshot](screenshots/4.jpg)
+![AI Lecture Summarizer](screenshots/6.jpg)
 
----
-## 📌 Project Overview
+## What it does
 
-**AI Lecture Summarizer Pro** is a modern Streamlit-based application that:
-- Accepts audio via microphone, file upload, or YouTube link.
-- Transcribes using [OpenAI Whisper](https://github.com/openai/whisper).
-- Summarizes using `google/flan-t5-large` via HuggingFace Transformers.
-- Exports content in **PDF**, **Word**, or **JSON** formats.
-- Uses advanced CSS for sleek UI and real-time interaction.
-- Developed by **Issac Moses & Thirumalai Nambi**.
+Recordings are long and unstructured. This app turns them into something you can
+actually revise from:
 
----
+1. **Transcribe** — OpenAI Whisper converts speech to text.
+2. **Summarize** — `google/flan-t5-large` condenses it chunk by chunk.
+3. **Extract** — a separate pass pulls out the key points, not just prose.
+4. **Export** — download as **PDF**, **Word**, or **JSON**.
 
-## 🌟 Features
+## Screenshots
 
-- 🎤 Real-time microphone recording.
-- 📁 Upload audio/video files (`.mp3`, `.mp4`, `.wav`, etc.).
-- ▶️ Summarize YouTube videos directly via URL.
-- 🧠 AI-based summarization and key point extraction.
-- 📄 Export to PDF, Word, or JSON.
-- 📊 History & analytics tabs with session tracking.
-- 🌈 Stylish dark theme with animations and custom components.
-- 🤖 Powered by: `Whisper`, `Flan-T5`, `Streamlit`, `FPDF`, `python-docx`, `yt-dlp`.
+| | |
+| --- | --- |
+| ![Upload](screenshots/5.jpg) | ![Processing](screenshots/2.jpg) |
+| ![Summary](screenshots/3.jpg) | ![Export](screenshots/4.jpg) |
 
----
+## Features
 
+| Feature | Detail |
+| --- | --- |
+| **Three input modes** | Upload a file, record from the mic, or paste a YouTube URL |
+| **Whisper transcription** | `medium` model, multilingual |
+| **Chunked summarization** | Long lectures are split so nothing is dropped |
+| **Key-point extraction** | A second model pass for bullet takeaways |
+| **Export** | PDF (`fpdf`), DOCX (`python-docx`), JSON |
+| **Custom UI** | Hand-written CSS injected into Streamlit |
 
+## Tech Stack
 
-## 🧰 Tech Stack
+| Layer | Choice |
+| --- | --- |
+| UI | Streamlit |
+| Transcription | OpenAI Whisper |
+| Summarization | HuggingFace Transformers (`flan-t5-large`) |
+| Audio capture | `sounddevice`, `scipy` |
+| YouTube | `yt-dlp` |
+| Export | `fpdf`, `python-docx` |
 
-| Component         | Technology                         |
-|------------------|-------------------------------------|
-| Frontend         | Streamlit + Custom CSS              |
-| Transcription    | OpenAI Whisper                      |
-| Summarization    | HuggingFace Transformers (Flan-T5)  |
-| Audio Recording  | sounddevice + scipy                 |
-| File Export      | fpdf, python-docx, json             |
-| YouTube Support  | yt-dlp                              |
+## Getting Started
 
----
+> **First run is heavy.** `torch` is a large download, and the Whisper `medium`
+> model (~1.5 GB) plus `flan-t5-large` (~3 GB) download on first use. Allow
+> several minutes and a few GB of disk.
 
-## 🗂️ Project Structure
+```bash
+git clone https://github.com/Issac-Moses/Notes-Summarizer.git
+cd Notes-Summarizer
 
-- ├── main.py # Streamlit frontend
-- ├── lecture4.py # Backend logic (AI, transcription, exports)
-- ├── style.css # Custom styles and UI enhancements
-- ├── silvy_logo.png # App logo (optional)
-- └── README.md # This file
+python -m venv venv
+venv\Scripts\activate      # Windows
+source venv/bin/activate    # macOS / Linux
 
----
-## 🔧 Installation
+pip install -r requirements.txt
+streamlit run main.py
+```
 
-1. **Clone the repo**  
-    ```bash
-    git clone https://github.com/Issac-Moses/Notes-Summarizer
-    cd Notes-Summarizer-AI
-2. **Install dependencies**
-   Make sure Python 3.9+ is installed.
-    ```bash
-    pip install -r requirements.txt
-3. Run the App
-   ```bash
-   streamlit run main.py
----
-## ⚙️ Usage Guide
-1. Choose input: 🎙 Microphone | 📂 File | ▶️ YouTube.
+The app opens at <http://localhost:8501>.
 
-2. Configure summary quality and length.
+### CPU-only install
 
-3. Click Start/Process.
+`requirements.txt` pulls the default torch build. On a machine without a GPU you
+can save a lot of download size with the CPU wheel:
 
-4. View results under the Summary tab.
+```bash
+pip install torch --index-url https://download.pytorch.org/whl/cpu
+pip install -r requirements.txt
+```
 
-5. Download as PDF / DOCX / JSON.
----
-## 🙌 Acknowledgements
+### ffmpeg
 
-1. [OpenAI Whisper](https://github.com/openai/whisper)
+Whisper needs `ffmpeg` on your PATH:
 
-2. [HuggingFace Transformers](https://huggingface.co/transformers/)
+```bash
+winget install Gyan.FFmpeg        # Windows
+brew install ffmpeg               # macOS
+sudo apt install ffmpeg           # Debian / Ubuntu
+```
 
-3. [Streamlit](https://streamlit.io/)
+## Project Structure
 
-4. [yt-dlp](https://github.com/yt-dlp/yt-dlp)
----
-## 📜 License
-- MIT License © 2025 [Issac Moses](https://github.com/Issac-Moses)
----
-## 📬 Contact
-- 📧 Issac Moses – issacmoses19082005@gmail.com
-- 💼 [LinkedIn](https://www.linkedin.com/in/i%EF%BD%93%EF%BD%93-a-c-m-%E5%8F%A3%EF%BD%93%E3%83%A2%EF%BD%93-d-12837831b/)
-- 📧 Thirumalainambi – sthirumalainambi5802@gmail.com 
-- 💼 [LinkedIn](www.linkedin.com/in/thirumalai-nambi-s-a94b7a29b)
----
+```
+Notes-Summarizer/
+├── main.py          # Streamlit UI and export logic
+├── lecture4.py      # Whisper transcription + summarization pipeline
+├── style.css        # Custom theme
+├── screenshots/     # Demo captures
+└── requirements.txt
+```
+
+## Notes
+
+- Models are fetched from HuggingFace on first run and cached in
+  `~/.cache/huggingface` — subsequent runs start instantly.
+- `lecture4.py` initialises the pipeline at import time, so the model loads before
+  the UI appears. That is why the first launch looks like it is hanging.
+
+## Contributors
+
+Issac Moses & Thirumalai Nambi
+
+## License
+
+MIT — see [LICENSE](LICENSE).
